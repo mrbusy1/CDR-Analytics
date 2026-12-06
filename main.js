@@ -1,5 +1,5 @@
 // CDR Analytics — Electron main process
-const { app, BrowserWindow, Menu, dialog, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, Menu, dialog, ipcMain, shell, clipboard } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -79,7 +79,8 @@ function buildMenu() {
     { label: 'Help', submenu: [
       { label: 'About CDR Analytics', click: () => dialog.showMessageBox(win, {
           type: 'info', title: 'About', message: 'CDR Analytics ' + app.getVersion(),
-          detail: 'Telecom CDR analysis: Excel/CSV import, column mapping, call/contact/location analysis, Excel export and print reports.\nAll data stays on this computer.' }) }
+          detail: 'Telecom CDR analysis: Excel/CSV import, column mapping, call/contact/location analysis, Excel export and print reports.\nAll data stays on this computer.\n\nBy Sufian Amjad (Mr. Busy)\nhttps://mrbusy.me\nhttps://github.com/mrbusy1/CDR-Analytics' }) },
+      { label: 'GitHub — Star & Share', click: () => shell.openExternal('https://github.com/mrbusy1/CDR-Analytics') }
     ]}
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(tpl));
@@ -95,6 +96,7 @@ ipcMain.handle('save-file', async (_e, { defaultName, data, filters }) => {
 
 ipcMain.handle('open-dialog', openDialog);
 ipcMain.handle('show-in-folder', (_e, p) => shell.showItemInFolder(p));
+ipcMain.handle('copy-text', (_e, text) => { clipboard.writeText(String(text || '')); return true; });
 
 // Print an HTML document in a hidden window with the user's paper/orientation/margins
 function makePrintWindow(html) {

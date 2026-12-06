@@ -127,7 +127,7 @@ const App = (() => {
     }
 
     /* ---------- GitHub star / share card ---------- */
-    const GITHUB_REPO = 'https://github.com/mrbusy1/repo';
+    const GITHUB_REPO = 'https://github.com/mrbusy1/CDR-Analytics';
 
     function setupGitHubCard() {
         const shareBtn = document.getElementById('gh-share');
@@ -159,8 +159,11 @@ const App = (() => {
         });
     }
 
-    /** Clipboard write with a legacy fallback for the file:// desktop build */
+    /** Clipboard write: native bridge first, then the web API, then execCommand */
     async function copyText(text) {
+        if (window.desktop && window.desktop.copyText) {
+            try { return await window.desktop.copyText(text); } catch (e) { /* fall through */ }
+        }
         try {
             if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
         } catch (e) { /* fall through to execCommand */ }

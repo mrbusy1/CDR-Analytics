@@ -1,20 +1,22 @@
 # CDR Analytics — Desktop App (Windows)
 
-[![Repo](https://img.shields.io/badge/GitHub-mrbusy1%2Frepo-181717?logo=github&logoColor=white)](https://github.com/mrbusy1/repo)
-[![Star](https://img.shields.io/badge/%E2%98%85_Star_this_repo-support_the_project-f5c451)](https://github.com/mrbusy1/repo)
-[![Release](https://img.shields.io/badge/Download-latest_release-2ea043)](https://github.com/mrbusy1/repo/releases/latest)
+[![Repo](https://img.shields.io/badge/GitHub-mrbusy1%2FCDR--Analytics-181717?logo=github&logoColor=white)](https://github.com/mrbusy1/CDR-Analytics)
+[![Star](https://img.shields.io/badge/%E2%98%85_Star_this_repo-support_the_project-f5c451)](https://github.com/mrbusy1/CDR-Analytics)
+[![Release](https://img.shields.io/badge/Download-latest_release-2ea043)](https://github.com/mrbusy1/CDR-Analytics/releases/latest)
+[![Author](https://img.shields.io/badge/Author-mrbusy.me-0ea5e9)](https://mrbusy.me)
 
 Offline telecom CDR analysis for Windows: import Excel/CSV operator files, map columns once,
 then analyse calls, contacts and locations, export a formatted Excel workbook and print
 page-perfect reports. **All data stays on the computer.**
 
-- **Repository:** https://github.com/mrbusy1/repo
-- **Author:** [@mrbusy1](https://github.com/mrbusy1) — if this is useful, please ⭐ star the repo and share it.
+- **Repository:** https://github.com/mrbusy1/CDR-Analytics
+- **Author:** **Sufian Amjad (Mr. Busy)** — developer, IT specialist & digital creator · [mrbusy.me](https://mrbusy.me) · [@mrbusy1](https://github.com/mrbusy1)
+- If this is useful, please ⭐ star the repo and share it.
 
 ## Install
 
 1. Download **`CDR Analytics Setup 2.2.0.exe`** from the [`release/`](release) folder in this repo,
-   or from the [Releases page](https://github.com/mrbusy1/repo/releases/latest).
+   or from the [Releases page](https://github.com/mrbusy1/CDR-Analytics/releases/latest).
 2. Run the installer. It installs for the current user (no admin rights) and adds Desktop and
    Start Menu shortcuts, plus an uninstaller in *Apps & features*.
 3. If Windows shows "Windows protected your PC", click **More info → Run anyway**. That appears
@@ -43,9 +45,17 @@ All data stays on the computer. Only the map background needs internet.
 
 The sidebar footer of the app links straight to the repository:
 
-- **Star** — opens https://github.com/mrbusy1/repo (press ★ there to support the project)
+- **Star** — opens https://github.com/mrbusy1/CDR-Analytics (press ★ there to support the project)
 - **Share** — copy the link, or send it via WhatsApp, Telegram or email
-- **About @mrbusy1** — https://github.com/mrbusy1
+- **@mrbusy1** — https://github.com/mrbusy1 · **mrbusy.me** — https://mrbusy.me
+
+## About the author
+
+**Sufian Amjad (Mr. Busy)** — developer, IT specialist and digital creator.
+Full-stack web development, IT systems, practical AI workflows and digital workbench tools.
+
+- Website: https://mrbusy.me
+- GitHub: https://github.com/mrbusy1
 
 ## Rebuild from source
 

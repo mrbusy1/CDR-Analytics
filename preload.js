@@ -9,5 +9,6 @@ contextBridge.exposeInMainWorld('desktop', {
   printHTML: (html, opts) => ipcRenderer.invoke('print-html', { html, opts }),
   pdfHTML: (html, opts, defaultName) => ipcRenderer.invoke('pdf-html', { html, opts, defaultName }),
   pdfPreview: (html, opts) => ipcRenderer.invoke('pdf-preview', { html, opts }),
-  showInFolder: p => ipcRenderer.invoke('show-in-folder', p)
+  showInFolder: p => ipcRenderer.invoke('show-in-folder', p),
+  copyText: t => ipcRenderer.invoke('copy-text', t)
 });
