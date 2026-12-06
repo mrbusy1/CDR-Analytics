@@ -1,0 +1,8 @@
+version: 2.2.0
+files:
+  - url: CDR-Analytics-Setup-2.2.0.exe
+    sha512: IxwGagC3WqZLmCAj1otHAtPbs4j0qTsEQPrM2TnLLEXHM09jw1A14XfZI6zXQtB+D7MYIQyrox1fKYofgu3Frg==
+    size: 86623224
+path: CDR-Analytics-Setup-2.2.0.exe
+sha512: IxwGagC3WqZLmCAj1otHAtPbs4j0qTsEQPrM2TnLLEXHM09jw1A14XfZI6zXQtB+D7MYIQyrox1fKYofgu3Frg==
+releaseDate: '2026-12-06T02:34:08.800Z'
