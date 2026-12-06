@@ -13,6 +13,18 @@ page-perfect reports. **All data stays on the computer.**
 - **Author:** **Sufian Amjad (Mr. Busy)** — developer, IT specialist & digital creator · [mrbusy.me](https://mrbusy.me) · [@mrbusy1](https://github.com/mrbusy1)
 - If this is useful, please ⭐ star the repo and share it.
 
+![CDR Analytics dashboard](docs/screenshots/01-dashboard.png)
+
+## Screenshots
+
+| Call analysis | Contact network graph |
+| :---: | :---: |
+| ![Call analysis](docs/screenshots/02-call-analysis.png) | ![Contact network graph](docs/screenshots/03-contact-analysis.png) |
+| **Location map** | **Print preview (real pagination)** |
+| ![Location map](docs/screenshots/04-location-analysis.png) | ![Print preview](docs/screenshots/05-print-preview.png) |
+| **Column mapping** | **Sidebar GitHub card** |
+| ![Column mapping](docs/screenshots/06-column-mapping.png) | ![GitHub star and share card](docs/screenshots/07-github-star-share.png) |
+
 ## Install
 
 1. Download **`CDR Analytics Setup 2.2.0.exe`** from the [`release/`](release) folder in this repo,
@@ -68,9 +80,10 @@ npm run dist         # build the Windows installer into dist/
 ## Project layout
 
 ```
-main.js          Electron main process (windows, menu, print/PDF, save dialogs)
-preload.js       contextBridge API exposed to the renderer
-app/             renderer: index.html, styles, js modules, vendored libs
-build/           app icons used by electron-builder
-release/         built installer published with each release
+main.js                 Electron main process (windows, menu, print/PDF, save dialogs)
+preload.js              contextBridge API exposed to the renderer
+app/                    renderer: index.html, styles, js modules, vendored libs
+build/                  app icons used by electron-builder
+release/                built installer published with each release
+docs/screenshots/       screenshots used in this README
 ```
