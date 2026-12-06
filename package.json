@@ -1,0 +1,55 @@
+{
+  "name": "cdr-analytics",
+  "productName": "CDR Analytics",
+  "version": "2.2.0",
+  "description": "CDR Analytics - Telecom Intelligence Desktop App",
+  "main": "main.js",
+  "author": "CDR Analytics",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.cdranalytics.desktop",
+    "productName": "CDR Analytics",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CDR Analytics"
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "csv",
+          "xlsx",
+          "xls"
+        ],
+        "name": "CDR File",
+        "role": "Viewer"
+      }
+    ]
+  }
+}

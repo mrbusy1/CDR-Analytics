@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDR Analytics - Telecom Intelligence Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="vendor/fa/css/all.min.css">
+    <link rel="stylesheet" href="desktop.css">
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+</head>
+<body>
+    <div id="toast-wrap"></div>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-satellite-dish"></i>
+            <span>CDR Analytics</span>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="upload">
+                <i class="fas fa-upload"></i>
+                <span>Upload CDR</span>
+            </a>
+            <a href="#" class="nav-item" data-page="call-analysis">
+                <i class="fas fa-phone-alt"></i>
+                <span>Call Analysis</span>
+            </a>
+            <a href="#" class="nav-item" data-page="contact-analysis">
+                <i class="fas fa-users"></i>
+                <span>Contact Analysis</span>
+            </a>
+            <a href="#" class="nav-item" data-page="location-analysis">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Location Analysis</span>
+            </a>
+            <a href="#" class="nav-item" data-page="reports">
+                <i class="fas fa-file-export"></i>
+                <span>Reports</span>
+            </a>
+            <a href="#" class="nav-item" data-page="data-sheet">
+                <i class="fas fa-table"></i>
+                <span>Data Sheet</span>
+            </a>
+            <a href="#" class="nav-item" data-page="print-preview">
+                <i class="fas fa-print"></i>
+                <span>Print Preview</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-sliders-h"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <!-- GitHub: star, share and author links -->
+            <div class="gh-card">
+                <a class="gh-repo" href="https://github.com/mrbusy1/repo" target="_blank" rel="noopener noreferrer"
+                   title="Open mrbusy1/repo on GitHub">
+                    <i class="fab fa-github"></i>
+                    <span class="gh-repo-text">
+                        <strong>mrbusy1/repo</strong>
+                        <small>Star &amp; share this project</small>
+                    </span>
+                </a>
+                <div class="gh-actions">
+                    <a class="gh-btn gh-star" href="https://github.com/mrbusy1/repo" target="_blank" rel="noopener noreferrer"
+                       title="Star mrbusy1/repo on GitHub">
+                        <i class="fas fa-star"></i><span>Star</span>
+                    </a>
+                    <button type="button" class="gh-btn" id="gh-share" aria-haspopup="true" aria-expanded="false" title="Share this repository">
+                        <i class="fas fa-share-nodes"></i><span>Share</span>
+                    </button>
+                </div>
+                <div class="gh-menu" id="gh-menu" hidden>
+                    <button type="button" data-share="copy"><i class="fas fa-link"></i>Copy link</button>
+                    <a href="https://wa.me/?text=CDR%20Analytics%20%E2%80%94%20offline%20telecom%20CDR%20analysis%20desktop%20app%20by%20%40mrbusy1%20https%3A%2F%2Fgithub.com%2Fmrbusy1%2Frepo"
+                       target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+                    <a href="https://t.me/share/url?url=https%3A%2F%2Fgithub.com%2Fmrbusy1%2Frepo&text=CDR%20Analytics%20%E2%80%94%20offline%20telecom%20CDR%20analysis%20desktop%20app"
+                       target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i>Telegram</a>
+                    <a href="mailto:?subject=CDR%20Analytics%20on%20GitHub&body=Check%20out%20CDR%20Analytics%20by%20%40mrbusy1%3A%20https%3A%2F%2Fgithub.com%2Fmrbusy1%2Frepo"><i class="fas fa-envelope"></i>Email</a>
+                </div>
+                <a class="gh-author" href="https://github.com/mrbusy1" target="_blank" rel="noopener noreferrer"
+                   title="About @mrbusy1 on GitHub">
+                    <i class="fab fa-github"></i> About @mrbusy1
+                </a>
+            </div>
+            <button id="theme-toggle" class="theme-btn">
+                <i class="fas fa-moon"></i>
+                <span>Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="global-search" placeholder="Search phone numbers, locations...">
+            </div>
+            <div class="user-profile">
+                <i class="fas fa-bell"></i>
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span>Analyst</span>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <h1 class="page-title">Dashboard Overview</h1>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-phone"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Calls</h3>
+                        <p id="total-calls">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Duration</h3>
+                        <p id="total-duration">0 min</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-user-friends"></i></div>
+                    <div class="stat-info">
+                        <h3>Unique Contacts</h3>
+                        <p id="unique-contacts">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-info">
+                        <h3>Most Frequent</h3>
+                        <p id="most-frequent">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Daily Call Activity</h3>
+                    <canvas id="daily-chart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Call Type Distribution</h3>
+                    <canvas id="calltype-chart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Top Contacts</h3>
+                    <canvas id="contacts-chart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Duration Distribution</h3>
+                    <canvas id="duration-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Suspicious Activity -->
+            <div class="card">
+                <h3><i class="fas fa-exclamation-triangle"></i> Suspicious Activity Detection</h3>
+                <div id="suspicious-activity" class="suspicious-list"></div>
+            </div>
+        </div>
+
+        <!-- Upload Page -->
+        <div id="upload" class="page">
+            <h1 class="page-title">Upload CDR Data</h1>
+            <div class="upload-container">
+                <div class="upload-box" id="upload-box">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drop Excel or CSV file here, or click to browse</h3>
+                    <p>Supported: .xlsx, .xls, .csv, .txt &mdash; operator CDRs with title rows are detected automatically</p>
+                    <input type="file" id="file-input" accept=".csv,.txt,.xlsx,.xls,.xlsm,.ods" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">
+                        Select File
+                    </button>
+                </div>
+                <div class="card">
+                    <h3>Example layout (any column names work &mdash; you map them in the next step)</h3>
+                    <code>
+                        Caller,Receiver,IMSI,IMEI_Caller,IMEI_Receiver,Date,Time,Duration,CallType,Call_Start,Call_End,CellTower,Location<br>
+                        +1234567890,+0987654321,310260123456789,356938035643809,356938035643810,2024-01-15,14:30:00,120,Outgoing,2024-01-15 14:30:00,2024-01-15 14:32:00,TOWER001,New York
+                    </code>
+                </div>
+                <button class="btn btn-secondary" id="load-sample">
+                    <i class="fas fa-database"></i> Load Sample Data
+                </button>
+            </div>
+
+            <!-- Column Mapping Step (shown after CSV upload, before import) -->
+            <div id="column-mapper" class="card" style="display:none;">
+                <div class="mapper-header">
+                    <div>
+                        <h3><i class="fas fa-columns"></i> Column Mapping</h3>
+                        <p class="mapper-subtitle">Map your CSV columns to CDR fields. Toggle off columns you don't want to import.</p>
+                    </div>
+                    <div class="mapper-actions">
+                        <button class="btn btn-secondary btn-sm" id="mapper-auto">
+                            <i class="fas fa-magic"></i> Auto-Detect
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="mapper-select-all">
+                            <i class="fas fa-check-double"></i> Select All
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="mapper-deselect">
+                            <i class="fas fa-times"></i> Deselect All
+                        </button>
+                    </div>
+                </div>
+                <div class="mapper-source">
+                    <label id="mapper-sheet-wrap">Sheet <select id="mapper-sheet"></select></label>
+                    <label>Header row <input type="number" id="mapper-headerrow" min="1" style="width:70px"></label>
+                    <button class="btn btn-secondary btn-sm" id="mapper-reload"><i class="fas fa-sync"></i> Re-read</button>
+                    <label>Profile <select id="mapper-profile"><option value="">-- none --</option></select></label>
+                    <button class="btn btn-secondary btn-sm" id="mapper-save-profile"><i class="fas fa-save"></i> Save as profile</button>
+                    <span class="mapper-rows" id="mapper-rows"></span>
+                </div>
+                <div class="mapper-grid" id="mapper-grid"></div>
+                <div class="card mapper-rawpreview"><h4>First rows of the file</h4><div class="table-container"><table id="mapper-raw-table"></table></div></div>
+                <div class="mapper-sample-toggle">
+                    <label>
+                        <input type="checkbox" id="mapper-show-sample" checked> Show sample values
+                    </label>
+                </div>
+                <div class="mapper-footer">
+                    <div class="mapper-summary">
+                        <span id="mapper-count">0</span> of <span id="mapper-total">0</span> columns selected
+                    </div>
+                    <div class="mapper-buttons">
+                        <button class="btn btn-secondary" id="mapper-cancel">Cancel</button>
+                        <button class="btn btn-secondary" id="mapper-sheet" title="Show the file as it is, with Excel-style filters"><i class="fas fa-table"></i> Open as Data Sheet</button>
+                        <button class="btn btn-primary" id="mapper-confirm">
+                            <i class="fas fa-file-import"></i> Import Selected Columns
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced File Preview -->
+            <div id="upload-preview" style="display:none;">
+                <!-- File Meta Bar -->
+                <div class="card preview-meta-card">
+                    <div class="preview-meta">
+                        <div class="preview-meta-item">
+                            <i class="fas fa-file-csv"></i>
+                            <div>
+                                <span class="meta-label">Source</span>
+                                <span class="meta-value" id="preview-filename">-</span>
+                            </div>
+                        </div>
+                        <div class="preview-meta-item">
+                            <i class="fas fa-list-ol"></i>
+                            <div>
+                                <span class="meta-label">Records</span>
+                                <span class="meta-value" id="preview-total">0</span>
+                            </div>
+                        </div>
+                        <div class="preview-meta-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <span class="meta-label">Date Range</span>
+                                <span class="meta-value" id="preview-daterange">-</span>
+                            </div>
+                        </div>
+                        <div class="preview-meta-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <span class="meta-label">Call Split</span>
+                                <span class="meta-value" id="preview-callsplit">-</span>
+                            </div>
+                        </div>
+                        <div class="preview-meta-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <span class="meta-label">Avg Duration</span>
+                                <span class="meta-value" id="preview-avgdur">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Insights Row -->
+                <div class="preview-insights">
+                    <div class="card preview-insight-card">
+                        <h3><i class="fas fa-chart-pie"></i> Call Type Split</h3>
+                        <canvas id="preview-calltype-chart" width="200" height="200"></canvas>
+                    </div>
+                    <div class="card preview-insight-card">
+                        <h3><i class="fas fa-signal"></i> Data Quality</h3>
+                        <div id="preview-quality" class="quality-bars"></div>
+                    </div>
+                    <div class="card preview-insight-card">
+                        <h3><i class="fas fa-map-pin"></i> Top Locations</h3>
+                        <div id="preview-locations" class="preview-loc-list"></div>
+                    </div>
+                </div>
+
+                <!-- Searchable Paginated Table -->
+                <div class="card">
+                    <div class="preview-table-header">
+                        <h3><i class="fas fa-table"></i> Full Data Preview</h3>
+                        <div class="preview-table-controls">
+                            <input type="text" id="preview-search" placeholder="Search records..." class="preview-search-input">
+                            <select id="preview-pagesize" class="preview-pagesize">
+                                <option value="10">10 rows</option>
+                                <option value="25">25 rows</option>
+                                <option value="50">50 rows</option>
+                                <option value="0">All</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="preview-table"></table>
+                    </div>
+                    <div class="preview-pagination" id="preview-pagination"></div>
+                </div>
+
+                <!-- Action Button -->
+                <div class="preview-actions">
+                    <button class="btn btn-primary btn-lg" id="proceed-dashboard">
+                        <i class="fas fa-arrow-right"></i> Proceed to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call Analysis Page -->
+        <div id="call-analysis" class="page">
+            <h1 class="page-title">Call Analysis</h1>
+            <div class="filters-bar">
+                <input type="date" id="filter-date-start" placeholder="Start Date">
+                <input type="date" id="filter-date-end" placeholder="End Date">
+                <select id="filter-calltype">
+                    <option value="">All Call Types</option>
+                    <option value="Incoming">Incoming</option>
+                    <option value="Outgoing">Outgoing</option>
+                </select>
+                <select id="filter-service">
+                    <option value="">All Services</option>
+                    <option value="Voice">Voice</option>
+                    <option value="SMS">SMS</option>
+                    <option value="Data">Data</option>
+                </select>
+                <input type="text" id="filter-number" placeholder="Number contains">
+                <input type="number" id="filter-duration-min" placeholder="Min Duration (sec)">
+                <input type="number" id="filter-duration-max" placeholder="Max Duration (sec)">
+                <button class="btn btn-primary" id="apply-filters">Apply Filters</button>
+                <button class="btn btn-secondary" id="reset-filters">Reset</button>
+            </div>
+            <div class="card">
+                <div class="preview-table-header">
+                    <h3>Call Records <span class="muted" id="call-count"></span></h3>
+                    <div class="preview-table-controls">
+                        <button class="btn btn-secondary btn-sm" onclick="App.navigateTo('settings'); SettingsUI.tab('columns')"><i class="fas fa-columns"></i> Columns</button>
+                        <button class="btn btn-secondary btn-sm" onclick="Reports.exportExcel(App.data().filtered, App.data().all)"><i class="fas fa-file-excel"></i> Excel</button>
+                        <button class="btn btn-secondary btn-sm" onclick="App.navigateTo('print-preview')"><i class="fas fa-print"></i> Print</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="call-table"></table>
+                </div>
+                <div class="preview-pagination" id="call-pagination"></div>
+            </div>
+        </div>
+
+        <!-- Contact Analysis Page -->
+        <div id="contact-analysis" class="page">
+            <h1 class="page-title">Contact Analysis</h1>
+            <div class="card">
+                <h3>Top Contacted Numbers</h3>
+                <div class="table-container">
+                    <table id="contact-table"></table>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Contact Network Graph</h3>
+                <canvas id="network-graph"></canvas>
+            </div>
+        </div>
+
+        <!-- Location Analysis Page -->
+        <div id="location-analysis" class="page">
+            <h1 class="page-title">Location Analysis</h1>
+            <div class="card">
+                <h3>Location Frequency</h3>
+                <div class="table-container">
+                    <table id="location-table"></table>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Location Map</h3>
+                <div id="map" style="height: 500px;"></div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div id="reports" class="page">
+            <h1 class="page-title">Reports & Export</h1>
+            <div class="reports-grid">
+                <div class="card">
+                    <h3><i class="fas fa-file-excel"></i> Export Excel</h3>
+                    <p>Formatted workbook: records, summary, contacts, locations, alerts &mdash; print-ready</p>
+                    <button class="btn btn-primary" id="export-excel">Export Excel</button>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-table"></i> Formatted Data Sheet</h3>
+                    <p>Your file's own columns as a clean Excel: borders, wrapped text, fit to page</p>
+                    <button class="btn btn-primary" onclick="Reports.exportSheetExcel(App.data().sheet, App.sheetRows('filtered'))">Export Data Sheet</button>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-file-csv"></i> Export Data</h3>
+                    <p>Download filtered CDR data as CSV file</p>
+                    <button class="btn btn-primary" id="export-csv">Export CSV</button>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-print"></i> Print Report</h3>
+                    <p>Preview, set paper &amp; columns, print or save PDF</p>
+                    <button class="btn btn-primary" id="print-report">Print Preview</button>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-download"></i> Summary Report</h3>
+                    <p>Download comprehensive analysis report</p>
+                    <button class="btn btn-primary" id="download-summary">Download Summary</button>
+                </div>
+            </div>
+            <div id="report-preview" class="card" style="display:none;"></div>
+        </div>
+
+        <!-- Print Preview Page -->
+        <div id="data-sheet" class="page">
+            <h1>Data Sheet</h1>
+            <div class="ds-toolbar" id="ds-toolbar"></div>
+            <div id="ds-body"></div>
+        </div>
+        <div id="print-preview" class="page">
+            <h1 class="page-title">Print Preview</h1>
+            <div class="pp-layout">
+                <div class="card pp-options" id="pp-options"></div>
+                <div class="pp-stage">
+                    <div class="pp-toolbar">
+                        <span id="pp-info" class="muted"></span>
+                        <div>
+                            <button class="btn btn-secondary" id="pp-refresh"><i class="fas fa-sync"></i> Refresh</button>
+                            <button class="btn btn-secondary" id="pp-pdf"><i class="fas fa-file-pdf"></i> Save PDF</button>
+                            <button class="btn btn-primary" id="pp-print"><i class="fas fa-print"></i> Print</button>
+                        </div>
+                    </div>
+                    <div class="pp-paper-wrap"><iframe id="pp-frame" title="Print preview"></iframe></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settings" class="page">
+            <h1 class="page-title">Settings</h1>
+            <div class="settings-tabs" id="settings-tabs">
+                <button data-tab="columns" class="active"><i class="fas fa-columns"></i> Columns &amp; Rows</button>
+                <button data-tab="import"><i class="fas fa-file-import"></i> CDR Import</button>
+                <button data-tab="aliases"><i class="fas fa-tags"></i> Column Names</button>
+                <button data-tab="print"><i class="fas fa-print"></i> Print</button>
+                <button data-tab="excel"><i class="fas fa-file-excel"></i> Excel Export</button>
+                <button data-tab="general"><i class="fas fa-cog"></i> General</button>
+            </div>
+            <div class="card" id="settings-body"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="vendor/chart.umd.min.js"></script>
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="vendor/xlsx.full.min.js"></script>
+    <script src="vendor/exceljs.min.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/sampleData.js"></script>
+    <script src="js/csvParser.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/location.js"></script>
+    <script src="js/settingsUI.js"></script>
+    <script src="js/printPreview.js"></script>
+    <script src="js/dataSheet.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

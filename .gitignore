@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output (installers are published to release/ and GitHub Releases)
+dist/
+*.blockmap
+builder-debug.yml
+
+# Local dev scratch (playwright scripts, sample workbooks)
+test/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
