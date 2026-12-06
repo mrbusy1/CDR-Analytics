@@ -16,3 +16,6 @@ desktop.ini
 *.log
 .vscode/
 .idea/
+
+# Workspace metadata
+.workbuddy-ai/
